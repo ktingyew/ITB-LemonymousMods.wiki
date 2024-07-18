@@ -1,6 +1,7 @@
 
 ```lua
 
+
 local mod = modApi:getCurrentMod()
 local utils = require(mod.scriptPath .."libs/utils")
 local effectBurst = mod.libs.effectBurst
@@ -36,7 +37,7 @@ lmn_ds_DualPistols = Skill:new{
 	MoveSpeedMinimum = nil,
 	Upgrades = 2,
 	UpgradeList = { "Phased Movement", "+1 Attack" },
-	UpgradeCost = { 2, 2 },
+	UpgradeCost = { 1, 2 },
 	CustomTipImage = "lmn_ds_DualPistols_Tip",
 	TipImage = {
 		Unit = Point(2,3),
@@ -76,16 +77,16 @@ lmn_ds_DualPistols_AB = lmn_ds_DualPistols_A:new{
 	CustomTipImage = "lmn_ds_DualPistols_Tip_AB",
 	Targets = 2,
 	TipImage = {
-		Unit = Point(2,3),
-		Target = Point(2,0),
-		Rock1 = Point(1,1),
-		Enemy1 = Point(1,2),
-		Enemy2 = Point(3,1),
-		Friendly1 = Point(3,2),
-		--Sand1 = Point(2,1),
-		Mountain = Point(2,2),
-		Building = Point(2,1)
-	}
+	Unit = Point(2,3),
+	Target = Point(2,0),
+	Rock1 = Point(1,1),
+	Enemy1 = Point(1,2),
+	Enemy2 = Point(3,1),
+	Friendly1 = Point(3,2),
+	--Sand1 = Point(2,1),
+	Mountain = Point(2,2),
+	Building = Point(2,1)
+}
 }
 
 function lmn_ds_DualPistols:GetTargetArea(point)
@@ -94,7 +95,7 @@ function lmn_ds_DualPistols:GetTargetArea(point)
 	local path_profile = self.PhasedMovement and PATH_FLYER or Pawn:GetPathProf()
 
 	if Pawn:IsGrappled() and not self.PhasedMovement then
-		range = self.MoveSpeedMinimum
+		return ret
 	end
 
 	for dir = DIR_START, DIR_END do
@@ -320,4 +321,5 @@ end
 lmn_ds_DualPistols_Tip_A.GetSkillEffect = lmn_ds_DualPistols_Tip.GetSkillEffect
 lmn_ds_DualPistols_Tip_B.GetSkillEffect = lmn_ds_DualPistols_Tip.GetSkillEffect
 lmn_ds_DualPistols_Tip_AB.GetSkillEffect = lmn_ds_DualPistols_Tip.GetSkillEffect
+
 ```
